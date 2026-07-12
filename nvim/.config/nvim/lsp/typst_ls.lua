@@ -6,7 +6,7 @@
 
 ---@type vim.lsp.Config
 return {
-  cmd = { 'typst-lsp' },
+  cmd = { 'tinymist' },
   filetypes = { 'typst' },
   root_markers = { '.git' },
 }

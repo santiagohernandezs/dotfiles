@@ -14,7 +14,9 @@ conform.setup({
     hcl = { "terraform_fmt" },
     terraform = { "terraform_fmt" },
     tf = { "terraform_fmt" },
+    typst = { "typstyle" },
     ["terraform-vars"] = { "terraform_fmt" },
+    tomls = { "tombi" }
   },
   format_on_save = {
     lsp_fallback = true,

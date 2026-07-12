@@ -1,6 +1,6 @@
 -- [[ LSP Setup ]]
 local servers = { "lua_ls", "rust_analyzer", "jsonls", "yamlls", "bashls", "astro", "qml-language-server",
-  "dockerls", "ts_ls", "typst_lsp", "terraform_lsp" }
+  "dockerls", "tsgo", "tinymist", "terraform_lsp", "tombi" }
 vim.lsp.enable(servers)
 
 -- Configuración global de diagnósticos
