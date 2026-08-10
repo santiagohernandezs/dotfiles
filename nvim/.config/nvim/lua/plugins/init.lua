@@ -15,7 +15,6 @@ vim.pack.add({
   "https://github.com/nvim-mini/mini.cmdline",
 
   -- Colorscheme
-  -- "https://github.com/rebelot/kanagawa.nvim",
   "https://github.com/daedlock/matugen.nvim",
 
   -- Treesitter and LSP
@@ -32,6 +31,11 @@ vim.pack.add({
   -- Git
   "https://github.com/lewis6991/gitsigns.nvim",
 
+  'https://github.com/vyfor/cord.nvim',
+
+  -- Grafana Alloy
+  "https://github.com/grafana/vim-alloy"
+
 })
 
 -- [[ Plugin Configurations ]]
@@ -40,3 +44,4 @@ require("plugins.mini")
 require("plugins.lsp")
 require("plugins.treesitter")
 require("plugins.conform")
+require('plugins.cord')

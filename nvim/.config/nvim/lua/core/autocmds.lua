@@ -20,3 +20,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
   end,
 })
+
+-- [[ Alloy settings ]]
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "alloy",
+  callback = function()
+    vim.opt_local.commentstring = "// %s"
+  end,
+})
+
