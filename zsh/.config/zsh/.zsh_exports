@@ -39,6 +39,11 @@ HYPRSHOT_DIR="~/Pictures/screenshots"
 # NVM_DIR: The directory where nvm is installed.
 export NVM_DIR="$XDG_OPT_HOME/nvm"
 #
+# GoEnv Variables
+# ------------
+# GOENV_ROOT: The root dir of goenv
+export GOENV_ROOT="$XDG_OPT_HOME/goenv"
+#
 # Fzf Variables
 # ------------
 # FZF_DEFAULT_COMMAND: The command to use for fzf.
@@ -145,16 +150,11 @@ export ANDROID_HOME="$XDG_OPT_HOME/android-sdk"
 export ANSIBLE_COLLECTIONS_PATH="$XDG_DATA_HOME/ansible/collections"
 export ANSIBLE_ROLES_PATH="$XDG_DATA_HOME/ansible/roles"
 #
-# Go Variables
-# ------------
-# GOPATH: The directory where go packages are installed.
-export GOPATH="$XDG_OPT_HOME/go"
-#
 # Path Variables
 # --------------
 # PATH: The directories to search for executables.
 export PATH=/home/tao/.local/bin:$PATH # Add local bin to path
-export PATH=$GOPATH/bin:$PATH      # Add go bin to path
+export PATH="$GOENV_ROOT/bin:$PATH"    # Add goenv bin to path
 export PATH="$BUN_INSTALL/bin:$PATH"   # Add bun bin to path
 export PATH="$PYENV_ROOT/bin:$PATH"    # Add pyenv bin to path
 export PATH="$PNPM_HOME/bin:$PATH"     # Add pnpm bin to path

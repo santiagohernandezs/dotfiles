@@ -1,7 +1,5 @@
 -- [[ Core Settings ]]
-require("core.options")
-require("core.autocmds")
-require("core.keybinds")
+require("core")
 
 -- [[ Plugins ]]
 require("plugins")

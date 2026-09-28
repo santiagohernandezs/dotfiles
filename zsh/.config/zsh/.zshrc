@@ -47,6 +47,8 @@ zinit ice as"completion"
 zinit snippet "$XDG_DATA_HOME/gitleaks/completions/_gitleaks" # gitleaks completions
 zinit ice as"completion"
 zinit snippet "$XDG_DATA_HOME/todo/completions/_todo" # todo completions
+zinit ice as"completion"
+zinit snippet "$XDG_DATA_HOME/pnpm/completions/_pnpm"
 zinit snippet OMZP::nvm
 zinit snippet OMZP::aws
 #
@@ -87,8 +89,11 @@ eval "$(zoxide init zsh)"
 # starship
 eval "$(starship init zsh)"
 #
-#fzf
+# fzf
 eval "$(fzf --zsh)"
+#
+# goenv
+eval "$(goenv init -)"
 #
 # vim
 bindkey -v

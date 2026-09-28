@@ -67,4 +67,4 @@ hl.bind(mainMod .. " + C",
   hl.dsp.exec_cmd("rofi -modi clipboard:~/.config/hypr/scripts/cliphist-rofi.sh -show clipboard -show-icons"))
 
 -- QS
-hl.bind(mainMod .. "+ J", hl.dsp.exec_cmd("qs ipc call panelWin toggleVisible"))
+hl.bind(mainMod .. "+ J", hl.dsp.exec_cmd("qs ipc call barItem toggleVisibility"))

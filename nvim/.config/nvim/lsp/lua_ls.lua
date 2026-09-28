@@ -70,11 +70,14 @@
 
 ---@type vim.lsp.Config
 return {
-	---@type lspconfig.settings.lua_ls
-	settings = {
-		Lua = {
-			codeLens = { enable = true },
-			hint = { enable = true, semicolon = "Disable" },
-		},
-	},
+  ---@type lspconfig.settings.lua_ls
+  settings = {
+    Lua = {
+      codeLens = { enable = true },
+      hint = { enable = true, semicolon = "Disable" },
+      diagnostics = {
+        globals = { 'vim' }
+      }
+    },
+  },
 }

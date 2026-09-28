@@ -1,3 +1,15 @@
+-- Color Scheme
+vim.cmd("colorscheme matugen")
+
+vim.api.nvim_create_autocmd("Signal", {
+  pattern = "SIGUSR1",
+  command = "colorscheme matugen",
+})
+
+-- Gitsigns
+require("gitsigns").setup()
+
+-- Cord
 require('cord').setup {
   text = {
     editing = function(opts)
@@ -23,3 +35,25 @@ require('cord').setup {
     end,
   },
 }
+
+-- Fzflua
+require("fzf-lua").setup {}
+
+-- Mini
+require('mini.icons').setup()
+
+-- Blink
+local cmp = require('blink.cmp')
+cmp.build():pwait()
+cmp.setup({
+  keymap = {
+    preset = 'none',
+    ['<C-Space>'] = { 'show' },
+    ['kj'] = { 'hide' },
+    ['<C-h>'] = { 'select_and_accept' },
+    ['<A-k>'] = { 'select_prev', 'fallback' },
+    ['<A-j>'] = { 'select_next', 'fallback' },
+  }
+})
+
+require("oil").setup()
