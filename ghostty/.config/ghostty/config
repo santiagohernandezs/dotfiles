@@ -1,9 +1,9 @@
 # theme = Kanagawa Dragon
-config-file = ?./auto/theme.ghostty
+config-file = ?./themes/noctalia
 font-size = 11
 font-feature = ss20
-font-family = GeistMono Nerd Font Mono
-font-style=SemiBold
+font-family = Open Mono
+font-style=Medium
 
 window-decoration =  false
 # window-padding-x = 10
@@ -14,3 +14,4 @@ cursor-style = block
 cursor-style-blink = true
 
 custom-shader = ./cursor_warp.glsl
+theme = noctalia

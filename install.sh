@@ -116,15 +116,18 @@ fi
 # --- Packages to Stow ---
 # We define the default packages
 PACKAGES=(
+    "btop"
     "dunst"
     "ghostty"
     "git"
-    "hypr"
+    "hypr-noctalia"
     "kanata"
+    "matugen"
     "nvim"
     "quickshell"
     "rofi"
     "starship"
+    "systemd"
     "tmux"
     "yazi"
     "zsh"

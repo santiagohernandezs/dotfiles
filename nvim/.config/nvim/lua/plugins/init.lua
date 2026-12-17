@@ -8,13 +8,14 @@ vim.pack.add({
 
   -- Extras
   "https://github.com/lewis6991/gitsigns.nvim",
-  "https://github.com/vyfor/cord.nvim",
+  -- "https://github.com/vyfor/cord.nvim",
   "https://github.com/ibhagwan/fzf-lua",
   "https://github.com/daedlock/matugen.nvim",
   "https://github.com/nvim-mini/mini.icons",
   'https://github.com/saghen/blink.lib',
   'https://github.com/saghen/blink.cmp',
-  "https://github.com/stevearc/oil.nvim"
+  "https://github.com/stevearc/oil.nvim",
+  'https://github.com/vague-theme/vague.nvim'
 
 })
 

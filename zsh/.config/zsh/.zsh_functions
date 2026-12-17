@@ -18,3 +18,23 @@ load_env_files() {
     load_env_file "$file"
   done
 }
+
+floci-on() {
+  gcloud config configurations activate floci
+  export CLOUDSDK_AUTH_ACCESS_TOKEN="floci"
+  export GOOGLE_CLOUD_PROJECT="floci-local"
+  export STORAGE_EMULATOR_HOST="http://localhost:4588"
+  export SECRET_MANAGER_EMULATOR_HOST="localhost:4588"
+  export PUBSUB_EMULATOR_HOST="localhost:4588"
+  echo "Floci GCP environment enabled (project: floci-local)"
+}
+
+floci-off() {
+  gcloud config configurations activate default
+  unset CLOUDSDK_AUTH_ACCESS_TOKEN
+  unset GOOGLE_CLOUD_PROJECT
+  unset STORAGE_EMULATOR_HOST
+  unset SECRET_MANAGER_EMULATOR_HOST
+  unset PUBSUB_EMULATOR_HOST
+  echo "Floci GCP environment disabled (active config: default)"
+}

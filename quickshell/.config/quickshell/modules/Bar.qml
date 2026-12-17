@@ -22,6 +22,7 @@ Item {
         sourceComponent: Rectangle {
             anchors.fill: parent
             color: theme.bg
+            opacity: 0.8
 
             GridLayout {
                 anchors.fill: parent

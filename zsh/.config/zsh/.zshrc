@@ -40,8 +40,6 @@ zinit snippet OMZP::command-not-found
 zinit snippet OMZP::kubectl
 zinit snippet OMZP::minikube
 zinit ice as"completion"
-zinit snippet "$XDG_OPT_HOME/bun/_bun" # bun completions
-zinit ice as"completion"
 zinit snippet "$XDG_DATA_HOME/bws/completions/_bws" # bws (bitwarden cli) completions
 zinit ice as"completion"
 zinit snippet "$XDG_DATA_HOME/gitleaks/completions/_gitleaks" # gitleaks completions
@@ -49,7 +47,6 @@ zinit ice as"completion"
 zinit snippet "$XDG_DATA_HOME/todo/completions/_todo" # todo completions
 zinit ice as"completion"
 zinit snippet "$XDG_DATA_HOME/pnpm/completions/_pnpm"
-zinit snippet OMZP::nvm
 zinit snippet OMZP::aws
 #
 zinit light Aloxaf/fzf-tab # Fuzzy completion for zsh using fzf (NEEDS TO BE BEFORE COMPINIT and AFTER ZSH-COMPLETIONS)
@@ -81,6 +78,8 @@ zstyle ':fzf-tab:*' fzf-flags '--preview-window=down:10%:wrap'
 # Load Complitions
 autoload -U compinit && compinit
 zinit cdreplay -q
+zinit ice wait lucid
+zinit snippet /opt/google-cloud-cli/completion.zsh.inc
 zinit light zsh-users/zsh-syntax-highlighting # Syntax highlighting (NEEDS TO BE AFTER COMPINIT)
 #
 # zoxide init
@@ -92,23 +91,20 @@ eval "$(starship init zsh)"
 # fzf
 eval "$(fzf --zsh)"
 #
-# goenv
-eval "$(goenv init -)"
 #
 # vim
 bindkey -v
-#
-# pyenv
-eval "$(pyenv init --path)"
 #
 # Load env vars from files
 #
 config_files=(
   "$HOME/.local/opt/cargo/env" # cargo
-  "$NVM_DIR/nvm.sh" # nvm
 )
 
 load_env_files "${config_files[@]}"
+
+# mise
+eval "$(mise activate zsh)"
 
 # Ensure unique entries in PATH
 typeset -U PATH path

@@ -33,9 +33,11 @@ ShellRoot {
 
             property var modelData
             screen: modelData
-            visible: true
+            visible: Utils.States.showBar || Utils.States.showCalendar || Utils.States.showNetControlPanel
             color: "transparent"
-            implicitHeight: screen.height
+            // Fixed height: resizing the layer surface on every toggle caused flicker.
+            // The mask below keeps everything outside the visible items click-through.
+            implicitHeight: theme.barHeight + 5 + Math.max(calendarItem.implicitHeight, netControlPanelItem.implicitHeight)
             exclusiveZone: Utils.States.showBar ? theme.barHeight : 0
             mask: Region {
                 Region {

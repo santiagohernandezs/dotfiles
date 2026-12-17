@@ -78,6 +78,28 @@
 
 local util = require 'lspconfig.util'
 
+local function get_tsdk_path(root_dir)
+  local tsdk = util.get_typescript_server_path(root_dir)
+  if tsdk ~= '' then
+    return tsdk
+  end
+
+  for _, cmd in ipairs { 'pnpm root -g', 'npm root -g' } do
+    local out = vim.fn.systemlist(cmd)
+    if vim.v.shell_error == 0 and out[1] and out[1] ~= '' then
+      local candidate = vim.fs.joinpath(out[1], 'typescript/lib')
+      if
+        vim.uv.fs_stat(vim.fs.joinpath(candidate, 'typescript.js'))
+        or vim.uv.fs_stat(vim.fs.joinpath(candidate, 'tsserverlibrary.js'))
+      then
+        return candidate
+      end
+    end
+  end
+
+  return ''
+end
+
 ---@type vim.lsp.Config
 return {
   cmd = function(dispatchers, config)
@@ -98,6 +120,8 @@ return {
   before_init = function(_, config)
     config.init_options = config.init_options or {}
     config.init_options.typescript = config.init_options.typescript or {}
-    config.init_options.typescript.tsdk = util.get_typescript_server_path(config.root_dir)
+    if not config.init_options.typescript.tsdk or config.init_options.typescript.tsdk == '' then
+      config.init_options.typescript.tsdk = get_tsdk_path(config.root_dir)
+    end
   end,
 }

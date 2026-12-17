@@ -1,2 +1,7 @@
 add_newline = false
 
+[gcloud]
+disabled = true
+
+[mise]
+disabled = false
