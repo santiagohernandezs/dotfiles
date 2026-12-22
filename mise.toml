@@ -1,0 +1,14 @@
+[dotfiles]
+"~/.zshenv" = { source = ".zshenv" }
+"~/.config/btop" = { source = "btop" }
+"~/.config/ghostty" = { source = "ghostty" }
+"~/.config/git" = { source = "git" }
+"~/.config/hypr" = { source = "hypr-noctalia" }
+"~/.config/kanata" = { source = "kanata" }
+"~/.config/mise" = { source = "mise" }
+"~/.config/nvim" = { source = "nvim" }
+"~/.config/starship" = { source = "starship" }
+"~/.config/systemd/user/kanata.service" = { source = "systemd/user/kanata.service" }
+"~/.config/tmux" = { source = "tmux" }
+"~/.config/zsh" = { source = "zsh" }
+"~/.ssh/config" = { source = "ssh/config", mode = "copy", permissions = "0600" }

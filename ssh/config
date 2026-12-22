@@ -1,0 +1,20 @@
+Host *
+  WarnWeakCrypto no
+  IdentityAgent ~/.1password/agent.sock
+
+Host ubi ubi.taohomelab.com
+  HostName 192.168.0.11
+  Port 42394
+
+Match host ubi,ubi.taohomelab.com exec "! nc -w 1 -z 192.168.0.11 42394 &> /dev/null"
+  ProxyCommand cloudflared access ssh --hostname ubi.taohomelab.com
+
+Host alma alma.taohomelab.com
+  HostName 192.168.0.12
+  Port 42394
+
+Match host alma,alma.taohomelab.com exec "! nc -w 1 -z 192.168.0.12 42394 &> /dev/null"
+  ProxyCommand cloudflared access ssh --hostname alma.taohomelab.com
+
+Host mk.lan
+  HostName 192.168.0.2
